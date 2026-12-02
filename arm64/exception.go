@@ -85,10 +85,6 @@ func DefaultExceptionHandler() {
 // locks or any runtime state which might be inconsistent at exception time.
 var SystemExceptionHandler = DefaultExceptionHandler
 
-func systemException(pc uintptr) {
-	SystemExceptionHandler(pc)
-}
-
 func addJump(addr uint64, fn ExceptionHandler) {
 	reg.Write64(addr, vecTableLoad)
 	reg.Write64(addr+4, vecTableJump)
@@ -149,7 +145,7 @@ func (cpu *CPU) initVectorTable() {
 // is stored at its address. The handler is responsible for restoring the
 // stack pointer (e.g. by adding 16 after retrieving R18).
 func (cpu *CPU) SetLowerVectorTable(syncHandler, irqHandler ExceptionHandler) {
-	vectorTable := uint64(goos.RamStart)
+	vectorTable := uint64(mem.RamStart)
 	addJumps(vectorTable+0x400, setLowerJump, syncHandler, irqHandler)
 }
 
