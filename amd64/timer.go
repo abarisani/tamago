@@ -206,6 +206,6 @@ func (cpu *CPU) SetAlarm(ns int64) {
 		return
 	}
 
-	cnt := float64(ns-cpu.TimerOffset) / cpu.TimerMultiplier
+	cnt := float64(ns) / cpu.TimerMultiplier
 	write_tsc_deadline(uint64(cnt))
 }

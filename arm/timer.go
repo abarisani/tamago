@@ -114,7 +114,7 @@ func (cpu *CPU) SetAlarm(ns int64) {
 		return
 	}
 
-	set := uint64(float64(ns-cpu.TimerOffset) / cpu.TimerMultiplier)
+	set := uint64(float64(ns) / cpu.TimerMultiplier)
 	now := read_cntpct()
 	cnt := set - now
 
